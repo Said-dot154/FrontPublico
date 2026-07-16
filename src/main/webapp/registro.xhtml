@@ -1,0 +1,56 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Crear cuenta"/>
+
+    <ui:define name="contenido">
+        <div class="gm-card gm-form">
+            <h1 class="gm-page-title">Crear cuenta</h1>
+            <p class="gm-page-subtitle">Registrate y recibe <strong>10 UTNGolCoin</strong> de bienvenida.</p>
+
+            <h:form>
+                <p:messages showDetail="true" closable="true"/>
+
+                <div class="gm-form-field">
+                    <label for="nombreUsuario">Usuario</label>
+                    <p:inputText id="nombreUsuario" value="#{autenticacionBean.nombreUsuarioRegistro}"
+                                 style="width:100%" required="true" requiredMessage="Elige un nombre de usuario"/>
+                </div>
+
+                <div class="gm-form-field">
+                    <label for="correo">Correo electronico</label>
+                    <p:inputText id="correo" value="#{autenticacionBean.correoRegistro}"
+                                 style="width:100%" required="true" requiredMessage="Ingresa tu correo">
+                        <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}$"/>
+                    </p:inputText>
+                </div>
+
+                <div class="gm-form-field">
+                    <label for="clave">Contrasena</label>
+                    <p:password id="clave" value="#{autenticacionBean.contrasenaRegistro}"
+                                style="width:100%" match="claveConfirmar" required="true"
+                                requiredMessage="Ingresa una contrasena"/>
+                </div>
+
+                <div class="gm-form-field">
+                    <label for="claveConfirmar">Confirmar contrasena</label>
+                    <p:password id="claveConfirmar" value="#{autenticacionBean.confirmarContrasenaRegistro}"
+                                style="width:100%" feedback="false" required="true"
+                                requiredMessage="Confirma tu contrasena"/>
+                </div>
+
+                <p:commandButton value="Crear cuenta" action="#{autenticacionBean.registrarUsuario}"
+                                  styleClass="gm-btn gm-btn-solid" style="width:100%;" ajax="false"/>
+
+                <p style="text-align:center;margin-top:16px;">
+                    ¿Ya tienes cuenta?
+                    <h:link outcome="/login.xhtml" value="Inicia sesion" style="color:var(--gm-verde);font-weight:700;"/>
+                </p>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,51 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Inicio"/>
+
+    <ui:define name="contenido">
+
+        <section class="gm-hero">
+            <h1>⚽ Vive el Mundial 2026 con UTN GolMundial</h1>
+            <p>
+                Consulta el calendario completo de los 104 partidos, sigue las tablas de posiciones
+                de los 12 grupos, revisa las estadisticas de las 48 selecciones y pon a prueba tu
+                olfato futbolero registrando predicciones 1X2 con tus UTNGolCoin.
+            </p>
+
+            <div class="gm-hero-acciones">
+                <h:link outcome="/calendario.xhtml" styleClass="gm-btn gm-btn-solid" value="Ver calendario"/>
+                <h:link outcome="/registro.xhtml" styleClass="gm-btn gm-btn-outline"
+                        value="Crear cuenta y recibir 10 UTNGolCoin" rendered="#{!sesionUsuario.autenticado}"/>
+                <h:link outcome="/predicciones.xhtml" styleClass="gm-btn gm-btn-outline"
+                        value="Ir a predicciones" rendered="#{sesionUsuario.autenticado}"/>
+            </div>
+
+            <div class="gm-stats-mini">
+                <div><strong>48</strong> selecciones</div>
+                <div><strong>12</strong> grupos</div>
+                <div><strong>104</strong> partidos</div>
+                <div><strong>3</strong> paises sede</div>
+            </div>
+        </section>
+
+        <div class="gm-card">
+            <h2 style="margin-top:0;color:var(--gm-verde-oscuro);">¿Como funciona UTNGolCoin?</h2>
+            <p>
+                Al registrarte recibes <strong>10 UTNGolCoin</strong> de bienvenida. Con ellas puedes
+                predecir el resultado (local, empate o visitante) de cualquier partido antes de que
+                comience. Si aciertas, tu premio se liquida automaticamente segun la cuota del
+                partido. Si tu saldo llega a cero, recibes 1 UTNGolCoin diaria al iniciar sesion para
+                seguir participando hasta el final del torneo.
+            </p>
+            <p style="color:var(--gm-gris);font-size:0.85rem;">
+                La UTNGolCoin es una moneda exclusivamente ficticia y academica, sin valor monetario real.
+            </p>
+        </div>
+
+    </ui:define>
+</ui:composition>

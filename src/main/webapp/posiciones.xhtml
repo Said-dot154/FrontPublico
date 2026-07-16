@@ -1,0 +1,52 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Posiciones"/>
+
+    <ui:define name="contenido">
+        <h1 class="gm-page-title">🏆 Tablas de posiciones</h1>
+        <p class="gm-page-subtitle">Posiciones por grupo, actualizadas automaticamente con cada resultado oficial.</p>
+
+        <h:form>
+            <div class="gm-card">
+                <label style="display:block;font-weight:600;margin-bottom:6px;">Selecciona un grupo</label>
+                <p:selectOneMenu value="#{posicionesBean.grupoSeleccionadoId}">
+                    <f:selectItems value="#{posicionesBean.grupos}" var="g"
+                                   itemLabel="#{g.nombre}" itemValue="#{g.id}"/>
+                    <p:ajax event="change" listener="#{posicionesBean.cargarTabla}" update="tablaPosiciones"/>
+                </p:selectOneMenu>
+            </div>
+
+            <h:panelGroup id="tablaPosiciones">
+                <div class="gm-card gm-table-wrap">
+                    <p:dataTable value="#{posicionesBean.tablaSeleccionada}" var="fila"
+                                 styleClass="gm-tabla" stripedRows="true">
+                        <p:column headerText="#">
+                            <h:outputText value="#{fila.puesto}"/>
+                        </p:column>
+                        <p:column headerText="Seleccion">
+                            <span class="gm-escudo" style="display:inline-flex;margin-right:8px;">
+                                #{fila.seleccion.codigoFifa}
+                            </span>
+                            <h:outputText value="#{fila.seleccion.nombre}"/>
+                        </p:column>
+                        <p:column headerText="PJ"><h:outputText value="#{fila.jugados}"/></p:column>
+                        <p:column headerText="G"><h:outputText value="#{fila.ganados}"/></p:column>
+                        <p:column headerText="E"><h:outputText value="#{fila.empatados}"/></p:column>
+                        <p:column headerText="P"><h:outputText value="#{fila.perdidos}"/></p:column>
+                        <p:column headerText="GF"><h:outputText value="#{fila.golesFavor}"/></p:column>
+                        <p:column headerText="GC"><h:outputText value="#{fila.golesContra}"/></p:column>
+                        <p:column headerText="DIF"><h:outputText value="#{fila.diferenciaGoles}"/></p:column>
+                        <p:column headerText="PTS">
+                            <strong>#{fila.puntos}</strong>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

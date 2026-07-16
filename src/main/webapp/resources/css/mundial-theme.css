@@ -1,0 +1,317 @@
+/* =========================================================
+   UTN GolMundial 2026 - Tema visual del frontend publico
+   Paleta: verde cancha + dorado trofeo, inspirado en las
+   sedes del Mundial 2026 (Mexico, Estados Unidos, Canada).
+   ========================================================= */
+
+:root {
+    --gm-verde-oscuro: #0b3d24;
+    --gm-verde: #0f5c33;
+    --gm-verde-claro: #1c8c4e;
+    --gm-dorado: #f2b632;
+    --gm-dorado-oscuro: #c98f12;
+    --gm-blanco: #fdfdf8;
+    --gm-gris: #6b7a72;
+    --gm-rojo: #d1372b;
+    --gm-sombra: 0 6px 18px rgba(11, 61, 36, 0.18);
+    --gm-radio: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.gm-body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef7ef 0%, #f7f9f4 260px, #f7f9f4 100%);
+    color: #1e2a22;
+}
+
+/* ================= HEADER ================= */
+.gm-header {
+    background: linear-gradient(120deg, var(--gm-verde-oscuro), var(--gm-verde) 60%, var(--gm-verde-claro));
+    box-shadow: var(--gm-sombra);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.gm-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gm-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--gm-blanco);
+    font-size: 1.25rem;
+}
+
+.gm-brand-balon {
+    font-size: 1.6rem;
+}
+
+.gm-brand-texto strong {
+    color: var(--gm-dorado);
+}
+
+.gm-nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.gm-nav-link {
+    color: var(--gm-blanco);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gm-nav-link:hover {
+    background: rgba(242, 182, 50, 0.18);
+    color: var(--gm-dorado);
+}
+
+.gm-cuenta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gm-usuario {
+    color: var(--gm-blanco);
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.gm-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.gm-btn-solid {
+    background: var(--gm-dorado);
+    color: var(--gm-verde-oscuro);
+}
+
+.gm-btn-solid:hover {
+    background: var(--gm-dorado-oscuro);
+}
+
+.gm-btn-outline {
+    background: transparent;
+    color: var(--gm-blanco);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.gm-btn-outline:hover {
+    border-color: var(--gm-dorado);
+    color: var(--gm-dorado);
+}
+
+/* ================= MAIN / CONTENEDORES ================= */
+.gm-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+    min-height: 60vh;
+}
+
+.gm-page-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    color: var(--gm-verde-oscuro);
+}
+
+.gm-page-subtitle {
+    color: var(--gm-gris);
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.gm-card {
+    background: var(--gm-blanco);
+    border-radius: var(--gm-radio);
+    box-shadow: var(--gm-sombra);
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.gm-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.gm-badge-programado { background: #e6f1ff; color: #245bb0; }
+.gm-badge-en_juego { background: #ffe8d1; color: #c96a11; }
+.gm-badge-finalizado { background: #e2f6e6; color: var(--gm-verde); }
+.gm-badge-suspendido { background: #fde3e2; color: var(--gm-rojo); }
+.gm-badge-pendiente { background: #fff4d6; color: var(--gm-dorado-oscuro); }
+.gm-badge-ganada { background: #e2f6e6; color: var(--gm-verde); }
+.gm-badge-perdida { background: #fde3e2; color: var(--gm-rojo); }
+
+/* ================= HERO (portada) ================= */
+.gm-hero {
+    background: radial-gradient(circle at 20% 20%, rgba(242, 182, 50, 0.25), transparent 45%),
+                linear-gradient(120deg, var(--gm-verde-oscuro), var(--gm-verde));
+    color: var(--gm-blanco);
+    border-radius: var(--gm-radio);
+    padding: 46px 32px;
+    margin-bottom: 28px;
+    box-shadow: var(--gm-sombra);
+}
+
+.gm-hero h1 {
+    font-size: 2.1rem;
+    margin: 0 0 8px;
+}
+
+.gm-hero p {
+    max-width: 640px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.5;
+}
+
+.gm-hero-acciones {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.gm-stats-mini {
+    display: flex;
+    gap: 22px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+}
+
+.gm-stats-mini div {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 18px;
+    text-align: center;
+}
+
+.gm-stats-mini strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--gm-dorado);
+}
+
+/* ================= TARJETAS DE PARTIDO ================= */
+.gm-partido {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #fafdf9;
+    border: 1px solid #e3ece2;
+    margin-bottom: 12px;
+}
+
+.gm-partido-equipo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.gm-partido-equipo.derecha {
+    justify-content: flex-end;
+}
+
+.gm-escudo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gm-verde-claro);
+    color: var(--gm-blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.gm-marcador {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--gm-verde-oscuro);
+    text-align: center;
+}
+
+.gm-partido-meta {
+    grid-column: 1 / -1;
+    color: var(--gm-gris);
+    font-size: 0.82rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+/* ================= TABLAS ================= */
+.gm-table-wrap table {
+    width: 100%;
+}
+
+/* ================= FORMULARIOS ================= */
+.gm-form {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.gm-form-field {
+    margin-bottom: 16px;
+}
+
+.gm-form-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--gm-verde-oscuro);
+}
+
+/* ================= FOOTER ================= */
+.gm-footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--gm-gris);
+    font-size: 0.82rem;
+    border-top: 1px solid #e3ece2;
+}
+
+@media (max-width: 780px) {
+    .gm-header-inner { flex-direction: column; align-items: flex-start; }
+    .gm-nav { order: 3; }
+}

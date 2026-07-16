@@ -1,0 +1,31 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Ranking"/>
+
+    <ui:define name="contenido">
+        <h1 class="gm-page-title">🥇 Ranking de usuarios</h1>
+        <p class="gm-page-subtitle">Clasificacion publica segun saldo de UTNGolCoin y aciertos acumulados.</p>
+
+        <div class="gm-card gm-table-wrap">
+            <p:dataTable value="#{rankingBean.ranking}" var="r" stripedRows="true">
+                <p:column headerText="Puesto" style="width:80px;">
+                    <h:outputText value="##{r.puesto}"/>
+                </p:column>
+                <p:column headerText="Usuario">
+                    <h:outputText value="#{r.nombreUsuario}"/>
+                </p:column>
+                <p:column headerText="Saldo (UTNGolCoin)">
+                    <strong>#{r.saldo}</strong>
+                </p:column>
+                <p:column headerText="Predicciones acertadas">
+                    <h:outputText value="#{r.prediccionesAcertadas} / #{r.prediccionesTotales}"/>
+                </p:column>
+            </p:dataTable>
+        </div>
+    </ui:define>
+</ui:composition>

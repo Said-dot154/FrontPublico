@@ -1,0 +1,82 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Calendario"/>
+
+    <ui:define name="contenido">
+        <h1 class="gm-page-title">📅 Calendario del torneo</h1>
+        <p class="gm-page-subtitle">Los 104 partidos del Mundial 2026, con fecha, hora, sede y fase.</p>
+
+        <h:form>
+            <div class="gm-card">
+                <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+                    <div>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;">Fase</label>
+                        <p:selectOneMenu value="#{calendarioBean.faseSeleccionada}">
+                            <f:selectItem itemLabel="Todas las fases" itemValue="#{null}"/>
+                            <f:selectItems value="#{calendarioBean.fasesDisponibles}"/>
+                            <p:ajax event="change" listener="#{calendarioBean.filtrar}" update="listaPartidos"/>
+                        </p:selectOneMenu>
+                    </div>
+                    <div>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;">Grupo</label>
+                        <p:selectOneMenu value="#{calendarioBean.grupoSeleccionadoId}">
+                            <f:selectItem itemLabel="Todos los grupos" itemValue="#{null}"/>
+                            <f:selectItems value="#{calendarioBean.grupos}" var="g"
+                                           itemLabel="#{g.nombre}" itemValue="#{g.id}"/>
+                            <p:ajax event="change" listener="#{calendarioBean.filtrar}" update="listaPartidos"/>
+                        </p:selectOneMenu>
+                    </div>
+                    <p:commandButton value="Limpiar filtros" styleClass="gm-btn gm-btn-outline"
+                                      action="#{calendarioBean.limpiarFiltros}" update="listaPartidos"
+                                      style="height:38px;"/>
+                </div>
+            </div>
+
+            <h:panelGroup id="listaPartidos">
+                <div class="gm-card">
+                    <h:panelGroup rendered="#{empty calendarioBean.partidosFiltrados}">
+                        <p>No hay partidos para el filtro seleccionado.</p>
+                    </h:panelGroup>
+
+                    <ui:repeat value="#{calendarioBean.partidosFiltrados}" var="p">
+                        <div class="gm-partido">
+                            <div class="gm-partido-equipo">
+                                <span class="gm-escudo">#{p.local.codigoFifa}</span>
+                                <span>#{p.local.nombre}</span>
+                            </div>
+
+                            <div class="gm-marcador">
+                                <h:outputText value="#{p.golesLocal} - #{p.golesVisitante}"
+                                              rendered="#{p.golesLocal != null}"/>
+                                <h:outputText value="VS" rendered="#{p.golesLocal == null}"/>
+                            </div>
+
+                            <div class="gm-partido-equipo derecha">
+                                <span>#{p.visitante.nombre}</span>
+                                <span class="gm-escudo">#{p.visitante.codigoFifa}</span>
+                            </div>
+
+                            <div class="gm-partido-meta">
+                                <span>
+                                    <h:outputText value="#{p.fechaHora}">
+                                        <f:convertDateTime pattern="dd MMM yyyy, HH:mm" locale="es"/>
+                                    </h:outputText>
+                                    · #{p.sede.estadio}, #{p.sede.ciudad}
+                                    · #{p.grupoNombre != null ? p.grupoNombre : p.fase}
+                                </span>
+                                <span class="gm-badge gm-badge-#{p.estado.toString().toLowerCase()}">
+                                    #{p.estado}
+                                </span>
+                            </div>
+                        </div>
+                    </ui:repeat>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

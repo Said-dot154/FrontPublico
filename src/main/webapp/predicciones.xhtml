@@ -1,0 +1,78 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Predicciones"/>
+
+    <ui:define name="contenido">
+        <h1 class="gm-page-title">🔮 Predicciones 1X2</h1>
+        <p class="gm-page-subtitle">Elige el resultado y el monto en UTNGolCoin. Se cierra automaticamente al iniciar el partido.</p>
+
+        <!-- Invitado: se le invita a registrarse, no puede predecir (RF26) -->
+        <h:panelGroup rendered="#{!sesionUsuario.autenticado}">
+            <div class="gm-card" style="text-align:center;">
+                <p>Necesitas una cuenta para registrar predicciones.</p>
+                <h:link outcome="/registro.xhtml" styleClass="gm-btn gm-btn-solid" value="Crear cuenta gratis"/>
+                <h:link outcome="/login.xhtml" styleClass="gm-btn gm-btn-outline" value="Ya tengo cuenta"/>
+            </div>
+        </h:panelGroup>
+
+        <h:form rendered="#{sesionUsuario.autenticado}">
+            <p:messages showDetail="true" closable="true"/>
+
+            <div class="gm-card">
+                <h2 style="margin-top:0;">Registrar nueva prediccion</h2>
+
+                <div class="gm-form-field">
+                    <label>Partido</label>
+                    <p:selectOneMenu value="#{prediccionesBean.partidoSeleccionadoId}" style="width:100%;max-width:480px;">
+                        <f:selectItem itemLabel="Selecciona un partido" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{prediccionesBean.partidosDisponibles}" var="p"
+                                       itemLabel="#{p.local.nombre} vs #{p.visitante.nombre}" itemValue="#{p.id}"/>
+                    </p:selectOneMenu>
+                </div>
+
+                <div class="gm-form-field">
+                    <label>Resultado pronosticado</label>
+                    <p:selectOneRadio value="#{prediccionesBean.resultadoElegido}">
+                        <f:selectItems value="#{prediccionesBean.resultadosPosibles}"/>
+                    </p:selectOneRadio>
+                </div>
+
+                <div class="gm-form-field">
+                    <label>Monto a apostar (UTNGolCoin)</label>
+                    <p:inputNumber value="#{prediccionesBean.montoApostar}" decimalPlaces="2"
+                                   minValue="0.5" style="width:180px;"/>
+                </div>
+
+                <p:commandButton value="Registrar prediccion" action="#{prediccionesBean.registrarPrediccion}"
+                                  styleClass="gm-btn gm-btn-solid" update="@form"/>
+            </div>
+
+            <div class="gm-card gm-table-wrap">
+                <h2 style="margin-top:0;">Mis predicciones</h2>
+                <p:dataTable value="#{prediccionesBean.misPredicciones}" var="pr" stripedRows="true"
+                             emptyMessage="Aun no has registrado predicciones.">
+                    <p:column headerText="Partido">
+                        <h:outputText value="#{pr.partido.local.nombre} vs #{pr.partido.visitante.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Pronostico">
+                        <h:outputText value="#{pr.resultadoPronosticado}"/>
+                    </p:column>
+                    <p:column headerText="Monto">
+                        <h:outputText value="#{pr.monto}"/>
+                    </p:column>
+                    <p:column headerText="Cuota">
+                        <h:outputText value="#{pr.cuotaAplicada}"/>
+                    </p:column>
+                    <p:column headerText="Estado">
+                        <span class="gm-badge gm-badge-#{pr.estado.toString().toLowerCase()}">#{pr.estado}</span>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

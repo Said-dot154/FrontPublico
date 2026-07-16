@@ -1,0 +1,54 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Mi Billetera"/>
+
+    <ui:define name="contenido">
+        <h1 class="gm-page-title">💰 Mi billetera UTNGolCoin</h1>
+        <p class="gm-page-subtitle">Saldo actual e historial completo de tus movimientos.</p>
+
+        <h:panelGroup rendered="#{!sesionUsuario.autenticado}">
+            <div class="gm-card" style="text-align:center;">
+                <p>Inicia sesion para ver tu billetera.</p>
+                <h:link outcome="/login.xhtml" styleClass="gm-btn gm-btn-solid" value="Iniciar sesion"/>
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{sesionUsuario.autenticado}">
+            <div class="gm-card" style="text-align:center;">
+                <p style="margin:0;color:var(--gm-gris);">Saldo disponible</p>
+                <p style="font-size:2.4rem;font-weight:800;color:var(--gm-verde-oscuro);margin:6px 0;">
+                    #{billeteraBean.saldo} <span style="font-size:1rem;color:var(--gm-dorado-oscuro);">UTNGolCoin</span>
+                </p>
+            </div>
+
+            <div class="gm-card gm-table-wrap">
+                <h2 style="margin-top:0;">Historial de transacciones</h2>
+                <p:dataTable value="#{billeteraBean.historialOrdenado}" var="t" stripedRows="true"
+                             emptyMessage="Aun no tienes movimientos registrados.">
+                    <p:column headerText="Fecha">
+                        <h:outputText value="#{t.fecha}">
+                            <f:convertDateTime pattern="dd MMM yyyy, HH:mm" locale="es"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="Tipo">
+                        <h:outputText value="#{t.tipo}"/>
+                    </p:column>
+                    <p:column headerText="Descripcion">
+                        <h:outputText value="#{t.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Monto">
+                        <h:outputText value="#{t.monto}" style="font-weight:700;"/>
+                    </p:column>
+                    <p:column headerText="Saldo resultante">
+                        <h:outputText value="#{t.saldoResultante}"/>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

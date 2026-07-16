@@ -1,0 +1,41 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:param name="titulo" value="Iniciar sesion"/>
+
+    <ui:define name="contenido">
+        <div class="gm-card gm-form">
+            <h1 class="gm-page-title">Iniciar sesion</h1>
+            <p class="gm-page-subtitle">Ingresa a tu cuenta para predecir y ver tu billetera UTNGolCoin.</p>
+
+            <h:form>
+                <p:messages showDetail="true" closable="true"/>
+
+                <div class="gm-form-field">
+                    <label for="usuario">Usuario</label>
+                    <p:inputText id="usuario" value="#{autenticacionBean.usuarioLogin}"
+                                 style="width:100%" required="true" requiredMessage="Ingresa tu usuario"/>
+                </div>
+
+                <div class="gm-form-field">
+                    <label for="clave">Contrasena</label>
+                    <p:password id="clave" value="#{autenticacionBean.contrasenaLogin}"
+                                style="width:100%" feedback="false" required="true"
+                                requiredMessage="Ingresa tu contrasena"/>
+                </div>
+
+                <p:commandButton value="Ingresar" action="#{autenticacionBean.iniciarSesion}"
+                                  styleClass="gm-btn gm-btn-solid" style="width:100%;" ajax="false"/>
+
+                <p style="text-align:center;margin-top:16px;">
+                    ¿Aun no tienes cuenta?
+                    <h:link outcome="/registro.xhtml" value="Registrate aqui" style="color:var(--gm-verde);font-weight:700;"/>
+                </p>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

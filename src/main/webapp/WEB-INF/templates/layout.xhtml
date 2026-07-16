@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>UTN GolMundial 2026 - #{titulo}</title>
+    <h:outputStylesheet library="css" name="mundial-theme.css"/>
+</h:head>
+
+<h:body styleClass="gm-body">
+
+    <header class="gm-header">
+        <div class="gm-header-inner">
+            <h:link outcome="/index.xhtml" styleClass="gm-brand">
+                <span class="gm-brand-balon">⚽</span>
+                <span class="gm-brand-texto">UTN <strong>GolMundial</strong> 2026</span>
+            </h:link>
+
+            <nav class="gm-nav">
+                <h:link outcome="/calendario.xhtml" styleClass="gm-nav-link" value="Calendario"/>
+                <h:link outcome="/posiciones.xhtml" styleClass="gm-nav-link" value="Posiciones"/>
+                <h:link outcome="/estadisticas.xhtml" styleClass="gm-nav-link" value="Estadisticas"/>
+                <h:link outcome="/predicciones.xhtml" styleClass="gm-nav-link" value="Predicciones"/>
+                <h:link outcome="/ranking.xhtml" styleClass="gm-nav-link" value="Ranking"/>
+                <h:link outcome="/billetera.xhtml" styleClass="gm-nav-link" rendered="#{sesionUsuario.autenticado}" value="Mi Billetera"/>
+            </nav>
+
+            <div class="gm-cuenta">
+                <h:panelGroup rendered="#{sesionUsuario.autenticado}">
+                    <span class="gm-usuario">👤 #{sesionUsuario.nombreParaMostrar}</span>
+                    <h:form>
+                        <h:commandLink action="#{autenticacionBean.cerrarSesion}" styleClass="gm-btn gm-btn-outline" value="Salir"/>
+                    </h:form>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{!sesionUsuario.autenticado}">
+                    <h:link outcome="/login.xhtml" styleClass="gm-btn gm-btn-outline" value="Ingresar"/>
+                    <h:link outcome="/registro.xhtml" styleClass="gm-btn gm-btn-solid" value="Registrarme"/>
+                </h:panelGroup>
+            </div>
+        </div>
+    </header>
+
+    <main class="gm-main">
+        <ui:insert name="contenido">Contenido de la pagina</ui:insert>
+    </main>
+
+    <footer class="gm-footer">
+        <p>UTN GolMundial 2026 — Proyecto academico. UTNGolCoin es una moneda ficticia sin valor monetario real.</p>
+    </footer>
+
+</h:body>
+</html>
