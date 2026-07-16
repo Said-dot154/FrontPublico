@@ -48,7 +48,7 @@ public class EstadisticasApiClientRest implements EstadisticasApiClient {
 
     @Override
     public AuthResponse login(LoginRequest request) {
-        try (Response resp = target("/auth/login")
+        try (Response resp = target("/Auth/login")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.entity(request, MediaType.APPLICATION_JSON))) {
             validar(resp, "iniciar sesion");
@@ -58,7 +58,7 @@ public class EstadisticasApiClientRest implements EstadisticasApiClient {
 
     @Override
     public AuthResponse registrar(RegistroRequest request) {
-        try (Response resp = target("/auth/registro")
+        try (Response resp = target("/Auth/register")
                 .request(MediaType.APPLICATION_JSON)
                 .post(Entity.entity(request, MediaType.APPLICATION_JSON))) {
             validar(resp, "registrar el usuario");
@@ -68,13 +68,13 @@ public class EstadisticasApiClientRest implements EstadisticasApiClient {
 
     @Override
     public List<Partido> obtenerCalendario() {
-        return target("/partidos").request(MediaType.APPLICATION_JSON)
+        return target("/Partidos").request(MediaType.APPLICATION_JSON)
                 .get(new GenericType<List<Partido>>() {});
     }
 
     @Override
     public List<Partido> obtenerCalendarioPorGrupo(Long grupoId) {
-        return target("/partidos/grupo/" + grupoId).request(MediaType.APPLICATION_JSON)
+        return target("/Partidos/grupo/" + grupoId).request(MediaType.APPLICATION_JSON)
                 .get(new GenericType<List<Partido>>() {});
     }
 

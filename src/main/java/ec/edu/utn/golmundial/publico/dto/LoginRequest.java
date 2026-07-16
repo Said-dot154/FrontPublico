@@ -1,5 +1,6 @@
 package ec.edu.utn.golmundial.publico.dto;
 
+import jakarta.json.bind.annotation.JsonbProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,6 +12,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LoginRequest {
+    @JsonbProperty("Username")
     private String nombreUsuario;
+    
+    @JsonbProperty("Password")
     private String contrasena;
 }
