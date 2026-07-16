@@ -73,7 +73,7 @@ public class EstadisticasApiClientRest implements EstadisticasApiClient {
     }
 
     @Override
-    public List<Partido> obtenerCalendarioPorGrupo(Long grupoId) {
+    public List<Partido> obtenerCalendarioPorGrupo(String grupoId) {
         return target("/Partidos/grupo/" + grupoId).request(MediaType.APPLICATION_JSON)
                 .get(new GenericType<List<Partido>>() {});
     }
@@ -91,7 +91,7 @@ public class EstadisticasApiClientRest implements EstadisticasApiClient {
     }
 
     @Override
-    public List<PosicionTabla> obtenerPosiciones(Long grupoId) {
+    public List<PosicionTabla> obtenerPosiciones(String grupoId) {
         return target("/grupos/" + grupoId + "/posiciones").request(MediaType.APPLICATION_JSON)
                 .get(new GenericType<List<PosicionTabla>>() {});
     }

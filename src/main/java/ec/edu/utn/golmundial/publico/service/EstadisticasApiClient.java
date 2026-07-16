@@ -29,13 +29,13 @@ public interface EstadisticasApiClient {
 
     List<Partido> obtenerCalendario();
 
-    List<Partido> obtenerCalendarioPorGrupo(Long grupoId);
+    List<Partido> obtenerCalendarioPorGrupo(String grupoId);
 
     Partido obtenerPartido(Long partidoId);
 
     List<Grupo> obtenerGrupos();
 
-    List<PosicionTabla> obtenerPosiciones(Long grupoId);
+    List<PosicionTabla> obtenerPosiciones(String grupoId);
 
     List<Seleccion> obtenerSelecciones();
 

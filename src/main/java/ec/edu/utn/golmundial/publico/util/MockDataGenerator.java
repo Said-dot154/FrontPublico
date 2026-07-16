@@ -50,7 +50,7 @@ public final class MockDataGenerator {
             for (String codigo : SELECCIONES_POR_GRUPO[g]) {
                 selecciones.add(crearSeleccion(idSeleccion++, codigo, "Grupo " + NOMBRES_GRUPOS[g]));
             }
-            grupos.add(new Grupo((long) (g + 1), "Grupo " + NOMBRES_GRUPOS[g], selecciones));
+            grupos.add(new Grupo(NOMBRES_GRUPOS[g], "Grupo " + NOMBRES_GRUPOS[g], selecciones));
         }
         return grupos;
     }
@@ -92,7 +92,7 @@ public final class MockDataGenerator {
                         : Partido.EstadoPartido.PROGRAMADO;
 
                 Partido p = new Partido();
-                p.setId(idPartido);
+                p.setId(String.valueOf(idPartido));
                 p.setLocal(s.get(par[0]));
                 p.setVisitante(s.get(par[1]));
                 p.setSede(sede);
@@ -100,7 +100,7 @@ public final class MockDataGenerator {
                 p.setFase(Partido.Fase.FASE_DE_GRUPOS);
                 p.setEstado(estado);
                 p.setGrupoId(grupo.getId());
-                p.setGrupoNombre(grupo.getNombre());
+                p.setGrupoObj(grupo);
                 p.setCuotaLocal(1.8 + (idPartido % 5) * 0.1);
                 p.setCuotaEmpate(3.1);
                 p.setCuotaVisitante(2.4 + (idPartido % 4) * 0.15);
@@ -123,7 +123,7 @@ public final class MockDataGenerator {
             Sede sede = SEDES[(int) (idPartido % SEDES.length)];
             LocalDateTime fecha = inicio.plusDays(20).plusHours(idPartido);
             Partido p = new Partido();
-            p.setId(idPartido);
+            p.setId(String.valueOf(idPartido));
             p.setLocal(todas.get((int) (idPartido % todas.size())));
             p.setVisitante(todas.get((int) ((idPartido + 5) % todas.size())));
             p.setSede(sede);

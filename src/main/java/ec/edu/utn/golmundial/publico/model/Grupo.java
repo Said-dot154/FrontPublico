@@ -1,5 +1,6 @@
 package ec.edu.utn.golmundial.publico.model;
 
+import jakarta.json.bind.annotation.JsonbProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,7 +16,10 @@ import java.util.List;
 @AllArgsConstructor
 public class Grupo implements Serializable {
 
-    private Long id;
+    @JsonbProperty("codigo")
+    private String id;
+    
+    @JsonbProperty("nombre")
     private String nombre;                 // "Grupo A", "Grupo B", ...
     private List<Seleccion> selecciones;
 }

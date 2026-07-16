@@ -23,7 +23,7 @@ public class PosicionesBean implements Serializable {
     private EstadisticasApiClient estadisticasApiClient;
 
     private List<Grupo> grupos;
-    private Long grupoSeleccionadoId;
+    private String grupoSeleccionadoId;
     private List<PosicionTabla> tablaSeleccionada;
 
     @PostConstruct
@@ -43,11 +43,11 @@ public class PosicionesBean implements Serializable {
         return grupos;
     }
 
-    public Long getGrupoSeleccionadoId() {
+    public String getGrupoSeleccionadoId() {
         return grupoSeleccionadoId;
     }
 
-    public void setGrupoSeleccionadoId(Long grupoSeleccionadoId) {
+    public void setGrupoSeleccionadoId(String grupoSeleccionadoId) {
         this.grupoSeleccionadoId = grupoSeleccionadoId;
     }
 

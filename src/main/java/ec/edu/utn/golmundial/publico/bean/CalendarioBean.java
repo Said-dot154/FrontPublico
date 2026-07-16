@@ -27,7 +27,7 @@ public class CalendarioBean implements Serializable {
     private List<Grupo> grupos;
 
     private Partido.Fase faseSeleccionada;
-    private Long grupoSeleccionadoId;
+    private String grupoSeleccionadoId;
 
     @PostConstruct
     public void inicializar() {
@@ -69,11 +69,11 @@ public class CalendarioBean implements Serializable {
         this.faseSeleccionada = faseSeleccionada;
     }
 
-    public Long getGrupoSeleccionadoId() {
+    public String getGrupoSeleccionadoId() {
         return grupoSeleccionadoId;
     }
 
-    public void setGrupoSeleccionadoId(Long grupoSeleccionadoId) {
+    public void setGrupoSeleccionadoId(String grupoSeleccionadoId) {
         this.grupoSeleccionadoId = grupoSeleccionadoId;
     }
 }
