@@ -2,49 +2,122 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets"
-                xmlns:p="primefaces"
+                xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/templates/layout.xhtml">
 
     <ui:param name="titulo" value="Inicio"/>
 
     <ui:define name="contenido">
 
-        <section class="gm-hero">
+        <!-- ====== HERO ====== -->
+        <section class="gm-hero gm-animate-in">
             <h1>⚽ Vive el Mundial 2026 con UTN GolMundial</h1>
             <p>
                 Consulta el calendario completo de los 104 partidos, sigue las tablas de posiciones
-                de los 12 grupos, revisa las estadisticas de las 48 selecciones y pon a prueba tu
+                de los 12 grupos, revisa las estadísticas de las 48 selecciones y pon a prueba tu
                 olfato futbolero registrando predicciones 1X2 con tus UTNGolCoin.
             </p>
 
             <div class="gm-hero-acciones">
-                <h:link outcome="/calendario.xhtml" styleClass="gm-btn gm-btn-solid" value="Ver calendario"/>
+                <h:link outcome="/calendario.xhtml" styleClass="gm-btn gm-btn-solid" value="🗓️ Ver calendario"/>
                 <h:link outcome="/registro.xhtml" styleClass="gm-btn gm-btn-outline"
-                        value="Crear cuenta y recibir 10 UTNGolCoin" rendered="#{!sesionUsuario.autenticado}"/>
+                        value="💰 Crear cuenta y recibir 10 UTNGolCoin" rendered="#{!sesionUsuario.autenticado}"/>
                 <h:link outcome="/predicciones.xhtml" styleClass="gm-btn gm-btn-outline"
-                        value="Ir a predicciones" rendered="#{sesionUsuario.autenticado}"/>
+                        value="🎯 Ir a predicciones" rendered="#{sesionUsuario.autenticado}"/>
             </div>
 
             <div class="gm-stats-mini">
-                <div><strong>48</strong> selecciones</div>
-                <div><strong>12</strong> grupos</div>
-                <div><strong>104</strong> partidos</div>
-                <div><strong>3</strong> paises sede</div>
+                <div class="gm-animate-in gm-delay-1"><strong>48</strong> selecciones</div>
+                <div class="gm-animate-in gm-delay-2"><strong>12</strong> grupos</div>
+                <div class="gm-animate-in gm-delay-3"><strong>104</strong> partidos</div>
+                <div class="gm-animate-in gm-delay-4"><strong>3</strong> países sede</div>
             </div>
         </section>
 
-        <div class="gm-card">
-            <h2 style="margin-top:0;color:var(--gm-verde-oscuro);">¿Como funciona UTNGolCoin?</h2>
+        <!-- ====== PRÓXIMOS PARTIDOS (PartidoDTO Mock Data) ====== -->
+        <div class="gm-card gm-animate-in gm-delay-2">
+            <h2 class="gm-section-title">🏟️ Partidos destacados</h2>
+            <p class="gm-section-subtitle">Datos simulados del calendario (fase de mocking).</p>
+
+            <table class="gm-dto-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Local</th>
+                        <th>Visitante</th>
+                        <th>Fecha</th>
+                        <th>Marcador</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ui:repeat value="#{calendarioBean.partidosDTO}" var="dto">
+                        <tr>
+                            <td>#{dto.id}</td>
+                            <td><strong>#{dto.equipoLocal}</strong></td>
+                            <td><strong>#{dto.equipoVisitante}</strong></td>
+                            <td>
+                                <h:outputText value="#{dto.fecha}">
+                                    <f:convertDateTime pattern="dd MMM yyyy, HH:mm" locale="es" type="localDateTime"/>
+                                </h:outputText>
+                            </td>
+                            <td class="gm-marcador" style="font-size:1rem;">#{dto.marcador}</td>
+                            <td>
+                                <span class="gm-badge gm-badge-#{dto.estado.toLowerCase()}">
+                                    #{dto.estado}
+                                </span>
+                            </td>
+                        </tr>
+                    </ui:repeat>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ====== INFO UTNGolCoin ====== -->
+        <div class="gm-card gm-animate-in gm-delay-3">
+            <h2 class="gm-section-title">💰 ¿Cómo funciona UTNGolCoin?</h2>
             <p>
                 Al registrarte recibes <strong>10 UTNGolCoin</strong> de bienvenida. Con ellas puedes
                 predecir el resultado (local, empate o visitante) de cualquier partido antes de que
-                comience. Si aciertas, tu premio se liquida automaticamente segun la cuota del
-                partido. Si tu saldo llega a cero, recibes 1 UTNGolCoin diaria al iniciar sesion para
+                comience. Si aciertas, tu premio se liquida automáticamente según la cuota del
+                partido. Si tu saldo llega a cero, recibes 1 UTNGolCoin diaria al iniciar sesión para
                 seguir participando hasta el final del torneo.
             </p>
-            <p style="color:var(--gm-gris);font-size:0.85rem;">
-                La UTNGolCoin es una moneda exclusivamente ficticia y academica, sin valor monetario real.
+            <p style="color:var(--gm-text-secondary);font-size:0.85rem;">
+                La UTNGolCoin es una moneda exclusivamente ficticia y académica, sin valor monetario real.
             </p>
+        </div>
+
+        <!-- ====== POSICIONES RÁPIDAS (PosicionDTO Mock Data) ====== -->
+        <div class="gm-card gm-animate-in gm-delay-4">
+            <h2 class="gm-section-title">🏆 Posiciones - Grupo A (mock)</h2>
+            <p class="gm-section-subtitle">Vista rápida con datos simulados (PosicionDTO).</p>
+
+            <table class="gm-dto-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Equipo</th>
+                        <th>Puntos</th>
+                        <th>GF</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ui:repeat value="#{posicionesBean.posicionesDTO}" var="pos" varStatus="loop">
+                        <tr>
+                            <td>#{loop.index + 1}</td>
+                            <td><strong>#{pos.equipo}</strong></td>
+                            <td style="color:var(--gm-verde-claro);font-weight:800;">#{pos.puntos}</td>
+                            <td>#{pos.golesFavor}</td>
+                        </tr>
+                    </ui:repeat>
+                </tbody>
+            </table>
+
+            <div style="margin-top:16px;">
+                <h:link outcome="/posiciones.xhtml" styleClass="gm-btn gm-btn-outline"
+                        value="Ver tabla completa →"/>
+            </div>
         </div>
 
     </ui:define>

@@ -44,7 +44,7 @@ public class EstadisticasApiClientMock implements EstadisticasApiClient {
     }
 
     @Override
-    public List<Partido> obtenerCalendarioPorGrupo(Long grupoId) {
+    public List<Partido> obtenerCalendarioPorGrupo(String grupoId) {
         return MockDataGenerator.generarCalendario().stream()
                 .filter(p -> grupoId.equals(p.getGrupoId()))
                 .toList();
@@ -52,8 +52,9 @@ public class EstadisticasApiClientMock implements EstadisticasApiClient {
 
     @Override
     public Partido obtenerPartido(Long partidoId) {
+        String idStr = String.valueOf(partidoId);
         return MockDataGenerator.generarCalendario().stream()
-                .filter(p -> p.getId().equals(partidoId))
+                .filter(p -> idStr.equals(p.getId()))
                 .findFirst().orElse(null);
     }
 
@@ -63,7 +64,7 @@ public class EstadisticasApiClientMock implements EstadisticasApiClient {
     }
 
     @Override
-    public List<PosicionTabla> obtenerPosiciones(Long grupoId) {
+    public List<PosicionTabla> obtenerPosiciones(String grupoId) {
         return MockDataGenerator.generarPosiciones(grupoId, MockDataGenerator.generarGrupos());
     }
 

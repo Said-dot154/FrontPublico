@@ -97,7 +97,7 @@ public final class MockDataGenerator {
                 p.setVisitante(s.get(par[1]));
                 p.setSede(sede);
                 p.setFechaHora(fecha);
-                p.setFase(Partido.Fase.FASE_DE_GRUPOS);
+                p.setFaseCodigoStr(Partido.Fase.FASE_DE_GRUPOS.name());
                 p.setEstado(estado);
                 p.setGrupoId(grupo.getId());
                 p.setGrupoObj(grupo);
@@ -128,7 +128,7 @@ public final class MockDataGenerator {
             p.setVisitante(todas.get((int) ((idPartido + 5) % todas.size())));
             p.setSede(sede);
             p.setFechaHora(fecha);
-            p.setFase(fase);
+            p.setFaseCodigoStr(fase.name());
             p.setEstado(Partido.EstadoPartido.PROGRAMADO);
             p.setCuotaLocal(2.0);
             p.setCuotaEmpate(3.0);
@@ -140,7 +140,7 @@ public final class MockDataGenerator {
         return partidos;
     }
 
-    public static List<PosicionTabla> generarPosiciones(Long grupoId, List<Grupo> grupos) {
+    public static List<PosicionTabla> generarPosiciones(String grupoId, List<Grupo> grupos) {
         Grupo grupo = grupos.stream().filter(g -> g.getId().equals(grupoId)).findFirst()
                 .orElse(grupos.get(0));
         List<PosicionTabla> tabla = new ArrayList<>();
