@@ -13,6 +13,8 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.ClientBuilder;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * Fabrica los clientes de las dos APIs backend, eligiendo automaticamente
  * entre la implementacion simulada (mock) y la implementacion REST real,
@@ -49,7 +51,10 @@ public class ApiClientProducer {
 
     private Client getOrCreateClient() {
         if (jaxRsClient == null) {
-            jaxRsClient = ClientBuilder.newClient();
+            jaxRsClient = ClientBuilder.newBuilder()
+                    .connectTimeout(5, TimeUnit.SECONDS)
+                    .readTimeout(10, TimeUnit.SECONDS)
+                    .build();
         }
         return jaxRsClient;
     }

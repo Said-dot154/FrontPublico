@@ -21,7 +21,7 @@ import java.io.Serializable;
 @ApplicationScoped
 public class ApiConfig implements Serializable {
 
-    private static final String DEFAULT_ESTADISTICAS_URL = "http://localhost:8081/estadisticas-api/api";
+    private static final String DEFAULT_ESTADISTICAS_URL = "http://localhost:5000/api";
     private static final String DEFAULT_GOLCOIN_URL = "http://localhost:8082/golcoin-api/api";
 
     public String getEstadisticasBaseUrl() {

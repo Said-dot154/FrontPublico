@@ -16,7 +16,7 @@
     function getPreferredTheme() {
         var stored = localStorage.getItem(STORAGE_KEY);
         if (stored) return stored;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
 
     function applyTheme(theme) {
@@ -40,9 +40,9 @@
     applyTheme(getPreferredTheme());
 
     // Listen for OS theme change
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
         if (!localStorage.getItem(STORAGE_KEY)) {
-            applyTheme(e.matches ? 'dark' : 'light');
+            applyTheme(e.matches ? 'light' : 'dark');
         }
     });
 
