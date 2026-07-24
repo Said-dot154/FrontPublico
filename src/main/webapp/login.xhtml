@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>Ingresar — UTN GolMundial 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="#{request.contextPath}/resources/css/dashboard.css" />
+</h:head>
+<h:body style="display: flex; flex-direction: column; min-height: 100vh; background: var(--bg);">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-brand">
+                <div class="brand-icon">⚽</div>
+                UTN <span>GolMundial</span> 2026
+            </div>
+            <h:link outcome="index" styleClass="nav-link">← Volver al inicio</h:link>
+        </div>
+    </nav>
+
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px;">
+        <div style="width: 100%; max-width: 440px;">
+
+            <!-- Branding -->
+            <div style="text-align: center; margin-bottom: 32px;">
+                <div style="width: 60px; height: 60px; background: var(--red); border-radius: 16px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(229,57,53,0.3);">⚽</div>
+                <h1 style="font-size: 24px; font-weight: 800; margin-bottom: 6px;">Bienvenido de vuelta</h1>
+                <p style="color: var(--text-muted); font-size: 14px;">Ingresa a tu cuenta para continuar</p>
+            </div>
+
+            <h:messages globalOnly="true" errorClass="error-messages" infoClass="info-messages"/>
+
+            <div class="card" style="box-shadow: var(--shadow-lg);">
+                <div class="card-body">
+                    <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border);">🔑 Iniciar Sesión</h2>
+                    <h:form>
+                        <div class="form-group">
+                            <label for="loginUser">Usuario</label>
+                            <h:inputText id="loginUser" value="#{authBean.username}" required="true" placeholder="Tu nombre de usuario" />
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPass">Contraseña</label>
+                            <h:inputSecret id="loginPass" value="#{authBean.password}" required="true" placeholder="Tu contraseña" />
+                        </div>
+                        <h:commandButton value="Ingresar" action="#{authBean.iniciarSesion()}" styleClass="btn-red" style="margin-top: 8px;" />
+                    </h:form>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: var(--text-muted); font-size: 14px;">
+                    ¿No tienes cuenta? <h:link outcome="register" style="color: var(--red); font-weight: 700;">Regístrate aquí</h:link>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">UTN GolMundial 2026 — <span>El Mundial en tus manos</span> 🌍</footer>
+
+</h:body>
+</html>

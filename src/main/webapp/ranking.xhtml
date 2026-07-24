@@ -1,0 +1,57 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+<ui:define name="content">
+<div class="main-container">
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>🏆 Ranking de Apostadores</h1>
+            <p>Descubre quiénes son los mejores prediciendo el Mundial</p>
+        </div>
+
+        <!-- Top 3 -->
+        <h:panelGroup rendered="#{not empty rankingBean.top3}">
+            <div style="display: flex; gap: 20px; margin-bottom: 30px; justify-content: center;">
+                <ui:repeat value="#{rankingBean.top3}" var="t" varStatus="st">
+                    <div class="card" style="flex:1; text-align:center; padding:20px; border: 2px solid #{st.index == 0 ? '#fbbf24' : (st.index == 1 ? '#9ca3af' : '#b45309')};">
+                        <h2 style="font-size:40px; margin:0;">#{st.index == 0 ? '🥇' : (st.index == 1 ? '🥈' : '🥉')}</h2>
+                        <h3 style="margin:10px 0;">#{t.nombreUsuario}</h3>
+                        <p style="color:var(--primary); font-weight:bold; font-size:18px;"><h:outputText value="#{t.totalApostado}"><f:convertNumber pattern="#,##0.00"/></h:outputText> GC</p>
+                        <span style="font-size:12px; color:var(--text-muted);">Total Apostado</span>
+                    </div>
+                </ui:repeat>
+            </div>
+        </h:panelGroup>
+
+        <!-- Resto del Ranking -->
+        <div class="card">
+            <div class="card-body">
+                <h3 style="margin-bottom:20px;">Clasificación General</h3>
+                <h:panelGroup rendered="#{empty rankingBean.restoUsuarios}">
+                    <p style="color:var(--text-muted);">No hay más jugadores en la lista.</p>
+                </h:panelGroup>
+                
+                <h:panelGroup rendered="#{not empty rankingBean.restoUsuarios}">
+                    <h:dataTable value="#{rankingBean.restoUsuarios}" var="u" styleClass="table" style="width:100%;">
+                        <h:column>
+                            <f:facet name="header">Posición</f:facet>
+                            <span style="font-weight:bold; color:var(--text-muted);"># <h:outputText value="#{rankingBean.restoUsuarios.indexOf(u) + 4}" /></span>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Usuario</f:facet>
+                            #{u.nombreUsuario}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Total Apostado</f:facet>
+                            <span style="font-weight:bold; color:var(--primary);"><h:outputText value="#{u.totalApostado}"><f:convertNumber pattern="#,##0.00"/></h:outputText> GC</span>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+            </div>
+        </div>
+
+    </div>
+</div>
+</ui:define>
+</ui:composition>

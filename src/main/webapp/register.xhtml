@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/templates/layout.xhtml">
+    <ui:define name="content">
+        <h:messages globalOnly="true" errorClass="error-messages" infoClass="info-messages" style="color: #ff5252; font-weight: bold; padding: 10px; border: 1px solid #ff5252; border-radius: 5px; background-color: #2a0000; margin-bottom: 20px; list-style-type: none;"/>
+        <div style="display: flex; justify-content: center; padding: 2rem;">
+            <div class="card" style="max-width: 450px; width: 100%; background-color: #1e1e1e; border-radius: 8px; padding: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                <h2 style="color: #00e676; margin-bottom: 1.5rem;">Crear Cuenta</h2>
+                <h:form>
+                    <div style="margin-bottom: 1rem;">
+                        <h:outputLabel for="regNombre" value="Nombre Completo:" style="color: #e0e0e0; display: block; margin-bottom: 5px;" />
+                        <h:inputText id="regNombre" value="#{authBean.nombre}" required="true"
+                            style="width: 100%; padding: 10px; background-color: #2c2c2c; color: white; border: 1px solid #444; border-radius: 4px;" />
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <h:outputLabel for="regUser" value="Usuario:" style="color: #e0e0e0; display: block; margin-bottom: 5px;" />
+                        <h:inputText id="regUser" value="#{authBean.username}" required="true"
+                            style="width: 100%; padding: 10px; background-color: #2c2c2c; color: white; border: 1px solid #444; border-radius: 4px;" />
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <h:outputLabel for="regPass" value="Contraseña:" style="color: #e0e0e0; display: block; margin-bottom: 5px;" />
+                        <h:inputSecret id="regPass" value="#{authBean.password}" required="true"
+                            style="width: 100%; padding: 10px; background-color: #2c2c2c; color: white; border: 1px solid #444; border-radius: 4px;" />
+                    </div>
+                    <h:commandButton value="Registrarse" action="#{authBean.registrarse()}"
+                        style="width: 100%; padding: 12px; background-color: #00e676; color: #121212; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;" />
+                </h:form>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <h:link outcome="login" value="¿Ya tienes cuenta? Inicia sesión" style="color: #00e676; text-decoration: underline;" />
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>
+</html>

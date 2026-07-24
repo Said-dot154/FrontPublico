@@ -1,0 +1,160 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:ui="jakarta.faces.facelets">
+<ui:define name="content">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">⚽ Mundial de Fútbol 2026 — USA, CAN, MEX</div>
+            <h1>Vive el <span>Mundial</span><br/>como nunca antes</h1>
+            <p>Calendario en vivo, posiciones de grupos, estadísticas y predicciones con UTNGolCoin.<br/>Todo en un solo lugar.</p>
+            <div class="hero-actions">
+                <h:link outcome="calendario" styleClass="hero-btn primary">📅 Ver Calendario</h:link>
+                <h:link outcome="predicciones" styleClass="hero-btn secondary">🎯 Hacer Predicción</h:link>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stats-bar-inner">
+            <div class="stat-bar-item"><h3>73</h3><p>Partidos</p></div>
+            <div class="stat-bar-item"><h3>48</h3><p>Selecciones</p></div>
+            <div class="stat-bar-item"><h3>12</h3><p>Grupos</p></div>
+            <div class="stat-bar-item"><h3>3</h3><p>Países sede</p></div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-container">
+
+        <!-- PROMO SECTION -->
+        <div class="promo-grid" style="margin-top: 40px;">
+            <div class="promo-main">
+                <h2>🏆 Gana con tus predicciones</h2>
+                <p>Usa tus UTNGolCoins para predecir el resultado de cada partido.<br/>Acierta y multiplica tu saldo. ¡El mejor predictor al final del torneo gana el premio mayor!</p>
+                <h:link outcome="predicciones" styleClass="hero-btn primary" style="display: inline-flex;">🎯 Empezar a predecir</h:link>
+            </div>
+            <div class="promo-side">
+                <div class="promo-card">
+                    <div class="promo-card-icon">💰</div>
+                    <div>
+                        <h3>UTNGolCoin</h3>
+                        <p>Tu moneda virtual para apostar en cada partido del mundial.</p>
+                        <h:link outcome="billetera" style="color: var(--red); font-size: 12px; font-weight: 600;">Ver mi billetera →</h:link>
+                    </div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-card-icon">📊</div>
+                    <div>
+                        <h3>Estadísticas</h3>
+                        <p>Compara equipos, revisa goles y analiza antes de apostar.</p>
+                        <h:link outcome="estadisticas" style="color: var(--red); font-size: 12px; font-weight: 600;">Ver estadísticas →</h:link>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROXIMOS PARTIDOS -->
+        <div class="section-header">
+            <span class="section-title">Próximos partidos</span>
+            <h:link outcome="calendario" styleClass="section-link">Ver todos →</h:link>
+        </div>
+        <div class="matches-grid">
+            <div class="match-card">
+                <div class="match-teams">
+                    <div class="match-team"><div class="team-flag">🇲🇽</div><span class="team-name">México</span></div>
+                    <div class="match-result"><div class="match-vs">VS</div></div>
+                    <div class="match-team"><span class="team-name">Sudáfrica</span><div class="team-flag">🇿🇦</div></div>
+                </div>
+                <div class="match-meta">
+                    <span class="badge programado">Programado</span>
+                    <span class="match-date">📅 11 Jun 2026 — 19:00</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-teams">
+                    <div class="match-team"><div class="team-flag">🇨🇦</div><span class="team-name">Canadá</span></div>
+                    <div class="match-result"><div class="match-vs">VS</div></div>
+                    <div class="match-team"><span class="team-name">Bosnia</span><div class="team-flag">🇧🇦</div></div>
+                </div>
+                <div class="match-meta">
+                    <span class="badge programado">Programado</span>
+                    <span class="match-date">📅 12 Jun 2026 — 19:00</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-teams">
+                    <div class="match-team"><div class="team-flag">🇺🇸</div><span class="team-name">Estados Unidos</span></div>
+                    <div class="match-result"><div class="match-vs">VS</div></div>
+                    <div class="match-team"><span class="team-name">Bolivia</span><div class="team-flag">🇧🇴</div></div>
+                </div>
+                <div class="match-meta">
+                    <span class="badge programado">Programado</span>
+                    <span class="match-date">📅 12 Jun 2026 — 21:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRUPOS -->
+        <div class="section-header">
+            <span class="section-title">Posiciones por grupo</span>
+            <h:link outcome="posiciones" styleClass="section-link">Ver todos los grupos →</h:link>
+        </div>
+        <div class="groups-grid">
+            <div class="group-card">
+                <div class="group-header">Grupo A</div>
+                <table class="group-table">
+                    <thead><tr><th>Equipo</th><th>PJ</th><th>Pts</th></tr></thead>
+                    <tbody>
+                        <tr><td class="qualified">🇲🇽 México</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇿🇦 Sudáfrica</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇰🇷 Corea del Sur</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇨🇿 Chequia</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="group-card">
+                <div class="group-header">Grupo B</div>
+                <table class="group-table">
+                    <thead><tr><th>Equipo</th><th>PJ</th><th>Pts</th></tr></thead>
+                    <tbody>
+                        <tr><td class="qualified">🇺🇸 USA</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇵🇦 Panamá</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇧🇴 Bolivia</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇬🇭 Ghana</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="group-card">
+                <div class="group-header">Grupo C</div>
+                <table class="group-table">
+                    <thead><tr><th>Equipo</th><th>PJ</th><th>Pts</th></tr></thead>
+                    <tbody>
+                        <tr><td class="qualified">🇦🇷 Argentina</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇦🇺 Australia</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇸🇦 Arabia S.</td><td>0</td><td>0</td></tr>
+                        <tr><td>🇸🇰 Eslovaquia</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- BANNER PREDICCIONES -->
+        <div class="wallet-banner">
+            <div>
+                <h2>🎯 ¿Cuánto sabes de fútbol?</h2>
+                <p>Participa en el ranking de predicciones y demuestra que eres el mejor conocedor del Mundial.</p>
+                <h:link outcome="predicciones" styleClass="hero-btn secondary" style="display:inline-flex; margin-top: 12px; border: 1px solid rgba(255,255,255,0.4);">Ver mis predicciones</h:link>
+            </div>
+            <div class="wallet-balance">
+                <h3>💰 UTNGolCoin</h3>
+                <p>Tu moneda del mundial</p>
+                <h:link outcome="billetera" style="color: rgba(255,255,255,0.8); font-size: 12px;">Ir a mi billetera →</h:link>
+            </div>
+        </div>
+
+    </div>
+</ui:define>
+</ui:composition>

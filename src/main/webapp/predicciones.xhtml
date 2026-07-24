@@ -1,0 +1,132 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+<ui:define name="content">
+<div class="main-container">
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>🎯 Predicciones</h1>
+            <p>Predice los resultados y gana UTNGolCoins</p>
+        </div>
+
+        <h:messages globalOnly="true" errorClass="error-messages" infoClass="info-messages"/>
+
+        <!-- Wallet mini -->
+        <h:form id="walletForm">
+            <div class="wallet-banner" style="margin-bottom: 30px;">
+                <div>
+                    <h2>Tu saldo disponible</h2>
+                    <p>Usa tus UTNGolCoins para apostar en cada partido.</p>
+                </div>
+                <div class="wallet-balance">
+                    <h3>💰 <h:outputText value="#{billeteraBean.saldo}"><f:convertNumber pattern="#,##0.00"/></h:outputText> GC</h3>
+                    <p>UTNGolCoins</p>
+                </div>
+            </div>
+        </h:form>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <!-- Nueva predicción -->
+            <div class="card">
+                <div class="card-body">
+                    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">🎯 Nueva Predicción</h3>
+                    <h:form>
+                        <div class="form-group">
+                            <label>Partido (Fecha límite)</label>
+                            <h:selectOneMenu value="#{prediccionBean.partidoSeleccionado}" required="true" styleClass="form-control">
+                                <f:selectItem itemLabel="-- Seleccione un partido --" itemValue="" />
+                                <f:selectItems value="#{prediccionBean.partidosProgramados}" var="p" 
+                                    itemLabel="#{p.equipoLocalNombre} vs #{p.equipoVisitanteNombre}" itemValue="#{p.id}" />
+                            </h:selectOneMenu>
+                        </div>
+                        <div class="form-group">
+                            <label>Pronóstico</label>
+                            <h:selectOneMenu value="#{prediccionBean.pronostico}" required="true" styleClass="form-control">
+                                <f:selectItem itemLabel="-- Seleccione --" itemValue="" />
+                                <f:selectItem itemLabel="Victoria Local" itemValue="LOCAL" />
+                                <f:selectItem itemLabel="Empate" itemValue="EMPATE" />
+                                <f:selectItem itemLabel="Victoria Visitante" itemValue="VISITANTE" />
+                            </h:selectOneMenu>
+                        </div>
+                        <div class="form-group">
+                            <label>Monto a apostar (GC)</label>
+                            <h:inputText type="number" value="#{prediccionBean.monto}" required="true" placeholder="Ingresa el monto..." oninput="if(this.value>#{billeteraBean.saldo}) this.value=#{billeteraBean.saldo};" styleClass="form-control" />
+                        </div>
+                        <h:commandButton action="#{prediccionBean.apostar()}" value="🎯 Confirmar predicción" styleClass="btn-red" />
+                    </h:form>
+                </div>
+            </div>
+
+            <!-- Mis predicciones -->
+            <div class="card">
+                <div class="card-body">
+                    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 20px;">📋 Mi Historial de Apuestas</h3>
+                    
+                    
+                    <h:form id="filterForm" style="margin-bottom: 15px; display: flex; gap: 10px; align-items: center;">
+                        <label style="font-weight:600; font-size: 12px;">Filtrar por Estado:</label>
+                        <h:selectOneMenu value="#{prediccionBean.filtroEstado}" styleClass="form-control" style="width:150px; padding: 4px;">
+                            <f:selectItem itemLabel="Todos" itemValue="" />
+                            <f:selectItem itemLabel="Pendiente" itemValue="PENDIENTE" />
+                            <f:selectItem itemLabel="Ganada" itemValue="GANADA" />
+                            <f:selectItem itemLabel="Perdida" itemValue="PERDIDA" />
+                        </h:selectOneMenu>
+                        <h:commandButton action="#{prediccionBean.filtrar}" value="🔍 Filtrar" styleClass="btn-outline" style="padding: 4px 10px; font-size:12px;" />
+                    </h:form>
+                
+<h:panelGroup rendered="#{empty prediccionBean.historialPredicciones}">
+                        <div style="text-align: center; padding: 40px 0; color: var(--text-muted);">
+                            <p style="font-size: 40px;">🎯</p>
+                            <p style="font-size: 14px; margin-top: 10px;">Aún no has realizado ninguna predicción.</p>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{not empty prediccionBean.historialPredicciones}">
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                            <h:dataTable value="#{prediccionBean.historialPredicciones}" var="hp" styleClass="table" style="width:100%; font-size:13px;">
+                                <h:column>
+                                    <f:facet name="header">Partido</f:facet>
+                                    <strong>#{hp.partidoNombre}</strong><br/>
+                                    <span style="color: #888; font-size:11px;">Apostó: #{hp.pronostico}</span>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:form style="margin:0;">
+                                            Monto 
+                                            <h:commandLink action="#{prediccionBean.alternarOrdenMonto}" style="text-decoration:none; color:inherit;" title="Ordenar">
+                                                #{prediccionBean.ordenMontoAscendente ? '🔼' : '🔽'}
+                                            </h:commandLink>
+                                        </h:form>
+                                    </f:facet>
+                                    <h:outputText value="#{hp.montoApostado}"><f:convertNumber pattern="$#,##0.00"/></h:outputText>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">Estado</f:facet>
+                                    <span class="badge" style="#{hp.estado == 'GANADA' ? 'background-color:#10b981;' : (hp.estado == 'PERDIDA' ? 'background-color:#ef4444;' : 'background-color:#f59e0b;')} color:white; padding: 2px 6px; border-radius:4px;">
+                                        #{hp.estado}
+                                    </span>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">Ganancia</f:facet>
+                                    <h:panelGroup rendered="#{hp.ganancia != null}">
+                                        <span style="#{hp.ganancia > 0 ? 'color:#10b981;font-weight:bold;' : 'color:#ef4444;font-weight:bold;'} ">
+                                            #{hp.ganancia > 0 ? '+' : ''}<h:outputText value="#{hp.ganancia}"><f:convertNumber pattern="$#,##0.00"/></h:outputText>
+                                        </span>
+                                    </h:panelGroup>
+                                    <h:panelGroup rendered="#{hp.ganancia == null}">
+                                        <span style="color:var(--text-muted);">-</span>
+                                    </h:panelGroup>
+                                </h:column>
+                            </h:dataTable>
+                        </div>
+                    </h:panelGroup>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</ui:define>
+</ui:composition>
+
+

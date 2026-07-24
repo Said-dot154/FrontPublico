@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>UTN GolMundial 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="#{request.contextPath}/resources/css/dashboard.css" />
+</h:head>
+<h:body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-brand">
+                <div class="brand-icon">⚽</div>
+                UTN <span>GolMundial</span> 2026
+            </div>
+            <div class="navbar-links">
+                <h:link outcome="index"    styleClass="nav-link #{view.viewId == '/index.xhtml'        ? 'active' : ''}">🏠 Inicio</h:link>
+                <h:link outcome="calendario" styleClass="nav-link #{view.viewId == '/calendario.xhtml' ? 'active' : ''}">📅 Calendario</h:link>
+                <h:link outcome="posiciones" styleClass="nav-link #{view.viewId == '/posiciones.xhtml' ? 'active' : ''}">🏆 Posiciones</h:link>
+                <h:link outcome="estadisticas" styleClass="nav-link #{view.viewId == '/estadisticas.xhtml' ? 'active' : ''}">📊 Estadísticas</h:link>
+                <h:link outcome="predicciones" styleClass="nav-link #{view.viewId == '/predicciones.xhtml' ? 'active' : ''}">🎯 Predicciones</h:link>
+                <h:link outcome="billetera"  styleClass="nav-link #{view.viewId == '/billetera.xhtml'  ? 'active' : ''}">💰 Billetera</h:link>
+            </div>
+            <h:form style="margin: 0; display: flex; align-items: center;">
+                <h:panelGroup rendered="#{authBean.loggedIn}" style="display: flex; align-items: center;">
+                    <span style="color: white; font-size: 13px; font-weight: 500; margin-right: 15px;">👋 Hola, #{authBean.nombreUsuario}</span>
+                    <h:commandLink action="#{authBean.cerrarSesion()}" styleClass="nav-btn outline">↪ Cerrar sesión</h:commandLink>
+                </h:panelGroup>
+                <h:link outcome="login" styleClass="nav-btn" rendered="#{not authBean.loggedIn}">🔑 Ingresar</h:link>
+            </h:form>
+        </div>
+    </nav>
+
+    <!-- PAGE CONTENT -->
+    <ui:insert name="content"></ui:insert>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        UTN GolMundial 2026 — <span>El Mundial en tus manos</span> 🌍
+    </footer>
+
+</h:body>
+</html>

@@ -1,0 +1,58 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+<ui:define name="content">
+<div class="main-container">
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>📅 Calendario de Partidos</h1>
+            <p>Todos los partidos del Mundial de Fútbol 2026</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-body" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">🔍 Filtrar:</span>
+                <select style="padding: 8px 12px; border: 2px solid var(--border); border-radius: 8px; font-size: 13px; outline: none;">
+                    <option>Todos los grupos</option>
+                    <option>Grupo A</option><option>Grupo B</option><option>Grupo C</option>
+                    <option>Grupo D</option><option>Grupo E</option><option>Grupo F</option>
+                </select>
+                <select style="padding: 8px 12px; border: 2px solid var(--border); border-radius: 8px; font-size: 13px; outline: none;">
+                    <option>Todos los estados</option>
+                    <option>Programado</option><option>En curso</option><option>Finalizado</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="matches-grid">
+            <ui:repeat value="#{calendarioBean.partidos}" var="p">
+                <div class="match-card">
+                    <div class="match-teams">
+                        <div class="match-team">
+                            <div class="team-flag">🏳️</div>
+                            <span class="team-name">#{p.equipoLocalNombre}</span>
+                        </div>
+                        <div class="match-result">
+                            <div class="#{p.estado == 'FINALIZADO' ? 'match-score' : 'match-vs'}">
+                                #{p.estado == 'FINALIZADO' ? p.golesLocal += ' - ' += p.golesVisitante : 'VS'}
+                            </div>
+                            <div class="match-date">#{p.grupoCodigo != null ? 'Grupo ' += p.grupoCodigo : 'Eliminatoria'}</div>
+                        </div>
+                        <div class="match-team">
+                            <span class="team-name">#{p.equipoVisitanteNombre}</span>
+                            <div class="team-flag">🏳️</div>
+                        </div>
+                    </div>
+                    <div class="match-meta">
+                        <span class="badge #{p.estado == 'PROGRAMADO' ? 'programado' : (p.estado == 'FINALIZADO' ? 'finalizado' : 'en-curso')}">#{p.estado}</span>
+                        <span class="match-date">📅 #{p.fechaHoraUtc}</span>
+                    </div>
+                </div>
+            </ui:repeat>
+        </div>
+    </div>
+</div>
+</ui:define>
+</ui:composition>

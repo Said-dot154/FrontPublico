@@ -1,0 +1,68 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+<ui:define name="content">
+<div class="main-container">
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>💰 Mi Billetera</h1>
+            <p>Administra tus UTNGolCoins</p>
+        </div>
+
+        <h:messages globalOnly="true" errorClass="error-messages" infoClass="info-messages"/>
+
+        <div class="wallet-banner">
+            <div>
+                <h2>Saldo actual</h2>
+                <p>Tus monedas virtuales para el Mundial 2026.<br/>Gana más prediciendo correctamente los resultados de los partidos.</p>
+                <h:form style="margin-top:15px;">
+                    <h:commandButton action="#{billeteraBean.reclamarBonoBancarrota}" value="🎁 Reclamar Bono (1 GC)" styleClass="btn-outline" rendered="#{billeteraBean.saldo == 0}" />
+                </h:form>
+            </div>
+            <div class="wallet-balance">
+                <h3><h:outputText value="#{billeteraBean.saldo}"><f:convertNumber pattern="#,##0.00"/></h:outputText> GC</h3>
+                <p>UTNGOLCOINS DISPONIBLES</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 20px;">📋 Historial de transacciones</h3>
+                
+                <h:panelGroup rendered="#{empty billeteraBean.historialTransacciones}">
+                    <div style="text-align: center; padding: 40px 0; color: var(--text-muted);">
+                        <p style="font-size: 40px;">💳</p>
+                        <p style="font-size: 14px; margin-top: 10px;">Sin movimientos detallados todavía<br/>Tus apuestas y premios afectarán tu saldo total arriba.</p>
+                        <h:link outcome="predicciones" styleClass="btn-outline" style="display: inline-block; margin-top: 16px;">🎯 Ir a Predicciones</h:link>
+                    </div>
+                </h:panelGroup>
+
+                <h:panelGroup rendered="#{not empty billeteraBean.historialTransacciones}">
+                    <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                        <h:dataTable value="#{billeteraBean.historialTransacciones}" var="tr" styleClass="table" style="width:100%;">
+                            <h:column>
+                                <f:facet name="header">Tipo de Transacción</f:facet>
+                                <span style="font-weight:600;">#{tr.tipo}</span>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">Monto</f:facet>
+                                <span style="font-weight:bold; #{tr.monto >= 0 ? 'color:#10b981;' : 'color:#ef4444;'} ">
+                                    #{tr.monto >= 0 ? '+' : ''}<h:outputText value="#{tr.monto}"><f:convertNumber pattern="#,##0.00"/></h:outputText> GC
+                                </span>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">Fecha y Hora</f:facet>
+                                <span style="color:var(--text-muted); font-size: 12px;">#{tr.fechaCreacion != null ? tr.fechaCreacion.replace('T', ' ').substring(0, 19) : ''}</span>
+                            </h:column>
+                        </h:dataTable>
+                    </div>
+                </h:panelGroup>
+            </div>
+        </div>
+
+    </div>
+</div>
+</ui:define>
+</ui:composition>
+

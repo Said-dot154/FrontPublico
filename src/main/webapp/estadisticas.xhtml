@@ -1,0 +1,119 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+<ui:define name="content">
+<div class="main-container">
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>📊 Estadísticas del Torneo</h1>
+            <p>Análisis y datos del Mundial de Fútbol 2026</p>
+        </div>
+
+        <!-- Resumen -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 30px;">
+            <div class="card">
+                <div class="card-body" style="text-align: center;">
+                    <p style="font-size: 36px; font-weight: 800; color: var(--red);">#{estadisticasBean.partidosTotales}</p>
+                    <p style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Partidos totales</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body" style="text-align: center;">
+                    <p style="font-size: 36px; font-weight: 800; color: var(--green);">#{estadisticasBean.partidosFinalizados}</p>
+                    <p style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Finalizados</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body" style="text-align: center;">
+                    <p style="font-size: 36px; font-weight: 800; color: var(--gold);">#{estadisticasBean.partidosProgramados}</p>
+                    <p style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Programados</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body" style="text-align: center;">
+                    <p style="font-size: 36px; font-weight: 800; color: var(--red);">#{estadisticasBean.totalSelecciones}</p>
+                    <p style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Selecciones</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de clasificacion -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-body">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">🏆 Clasificación General</h3>
+                <div class="table-responsive">
+                    <h:dataTable value="#{estadisticasBean.tablaEstadisticas}" var="stat" styleClass="table" style="width:100%; text-align:center;">
+                        <h:column>
+                            <f:facet name="header">Equipo</f:facet>
+                            <span style="font-weight: 600;">#{stat.equipoNombre}</span>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">PTS</f:facet>
+                            <span style="font-weight: 800; color: var(--red);">#{stat.puntos}</span>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">PJ</f:facet>
+                            #{stat.partidosJugados}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">V</f:facet>
+                            #{stat.victorias}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">E</f:facet>
+                            #{stat.empates}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">D</f:facet>
+                            #{stat.derrotas}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">GF</f:facet>
+                            #{stat.golesFavor}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">GC</f:facet>
+                            #{stat.golesContra}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">DG</f:facet>
+                            #{stat.diferenciaGoles}
+                        </h:column>
+                    </h:dataTable>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proximo partido destacado -->
+        <div class="card">
+            <div class="card-body">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 20px;">🔥 Partido destacado (Siguiente Juego)</h3>
+                
+                <h:panelGroup rendered="#{estadisticasBean.partidoDestacado != null}">
+                    <div class="match-card" style="box-shadow: none; border: 2px solid var(--red); border-radius: 12px;">
+                        <div class="match-teams">
+                            <div class="match-team"><span class="team-name" style="font-size: 18px;">#{estadisticasBean.partidoDestacado.equipoLocalNombre}</span></div>
+                            <div class="match-result"><div class="match-vs" style="font-size: 18px; font-weight: 800; color: var(--red);">VS</div></div>
+                            <div class="match-team"><span class="team-name" style="font-size: 18px;">#{estadisticasBean.partidoDestacado.equipoVisitanteNombre}</span></div>
+                        </div>
+                        <div class="match-meta">
+                            <span class="badge programado">#{estadisticasBean.partidoDestacado.faseCodigo}</span>
+                            <span class="match-date">📅 #{estadisticasBean.partidoDestacado.fechaHoraUtc.substring(0,10)}</span>
+                            <h:link outcome="predicciones" style="color: var(--red); font-size: 12px; font-weight: 600; margin-top: 4px;">Predecir →</h:link>
+                        </div>
+                    </div>
+                </h:panelGroup>
+                
+                <h:panelGroup rendered="#{estadisticasBean.partidoDestacado == null}">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                        <p>No hay próximos partidos programados.</p>
+                    </div>
+                </h:panelGroup>
+            </div>
+        </div>
+    </div>
+</div>
+</ui:define>
+</ui:composition>
+
